@@ -38,6 +38,18 @@ namespace EMS.API.Controller
             var addedEmployee = await _employeeService.AddEmployeeAsync(employee);
             return CreatedAtAction(nameof(GetEmployeeById), new { id = addedEmployee.EmployeeId }, addedEmployee);
         }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateEmployee(UpdateEmployeeDto updateEmployeeDto)
+        {
+            var updatedEmployee = await _employeeService.UpdateEmployeeAsync(updateEmployeeDto);
+            if (updatedEmployee == null)
+            {
+                return NotFound();
+            }
+            return Ok(updatedEmployee);
+        }
+
         [HttpDelete]
         public async Task<IActionResult> DeleteEmployee(int id)
         {

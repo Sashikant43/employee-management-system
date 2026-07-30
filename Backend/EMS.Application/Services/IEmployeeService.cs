@@ -12,7 +12,7 @@ namespace EMS.Application.Services
         Task<List<EmployeeDto>> GetAllEmployeesAsync();
         Task<EmployeeDto?> GetEmployeeByIdAsync(int id);
         Task<EmployeeDto> AddEmployeeAsync(CreateEmployeeDto employee);
-        //Task<Employee> UpdateEmployeeAsync(UpdateEmployeeDto updateEmployeeDto);
+        Task<EmployeeDto> UpdateEmployeeAsync(UpdateEmployeeDto updateEmployeeDto);
         Task<bool> DeleteEmployeeAsync(int id);
     }
 }

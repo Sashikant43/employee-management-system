@@ -62,6 +62,26 @@ namespace EMS.Application.Services
                 Email = addedEmployee.Email
             };
         }
+
+        public async Task<EmployeeDto> UpdateEmployeeAsync(UpdateEmployeeDto updateEmployeeDto)
+        {
+            var existingEmployee = await _employeeRepository.GetEmployeeByIdAsync(updateEmployeeDto.EmployeeId);
+            if (existingEmployee == null)
+            {
+                throw new Exception("Employee not found");
+            }
+            existingEmployee.FirstName = updateEmployeeDto.FirstName;
+            existingEmployee.LastName = updateEmployeeDto.LastName;
+            existingEmployee.Email = updateEmployeeDto.Email;
+            var updatedEmployee = await _employeeRepository.UpdateEmployeeAsync(existingEmployee);
+            return new EmployeeDto
+            {
+                EmployeeId = updatedEmployee.EmployeeId,
+                FirstName = updatedEmployee.FirstName,
+                LastName = updatedEmployee.LastName,
+                Email = updatedEmployee.Email
+            };
+        }
         public async Task<bool> DeleteEmployeeAsync(int id)
         {
             return await _employeeRepository.DeleteEmployeeAsync(id);
