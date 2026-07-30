@@ -142,7 +142,11 @@
         "frameworks": {
           "net9.0": {
             "targetAlias": "net9.0",
-            "projectReferences": {}
+            "projectReferences": {
+              "D:\\Project\\EMS\\employee-management-system\\Backend\\EMS.Domain\\EMS.Domain.csproj": {
+                "projectPath": "D:\\Project\\EMS\\employee-management-system\\Backend\\EMS.Domain\\EMS.Domain.csproj"
+              }
+            }
           }
         },
         "warningProperties": {

@@ -1772,6 +1772,9 @@
       "EMS.Application/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "EMS.Domain": "1.0.0"
+        },
         "compile": {
           "bin/placeholder/EMS.Application.dll": {}
         },
